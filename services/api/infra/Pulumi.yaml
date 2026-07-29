@@ -1,0 +1,6 @@
+name: starter_api
+description: starter api gateway
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm

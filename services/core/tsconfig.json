@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "outDir": "dist",
+    "paths": {
+      "@clients/*": ["./src/clients/*"],
+      "@constants/*": ["./src/constants/*"],
+      "@db/*": ["./src/db/*"],
+      "@features/*": ["./src/features/*"],
+      "@helpers/*": ["./src/helpers/*"],
+      "@mappers/*": ["./src/mappers/*"],
+      "@models/*": ["./src/models/*"],
+      "@utils/*": ["./src/utils/*"]
+    }
+  },
+  "exclude": ["node_modules"],
+  "extends": "@yumecraft/tsconfig/node-swc",
+  "include": ["./**/*.ts"],
+  "ts-node": {
+    "swc": true
+  }
+}

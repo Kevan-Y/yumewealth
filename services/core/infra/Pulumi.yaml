@@ -1,0 +1,6 @@
+name: starter_core
+description: starter core service
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm

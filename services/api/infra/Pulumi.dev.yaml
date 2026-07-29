@@ -1,0 +1,9 @@
+config:
+  environment: dev
+  aws:
+    region: us-east-1
+  stackTag: starter/api_dev
+  stageVersion: v1
+  clerk:
+    issuerUrl: https://your-clerk-issuer.clerk.accounts.dev
+    audience: starter-api

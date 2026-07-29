@@ -1,0 +1,43 @@
+{
+  "author": "Kevan-Y",
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "description": "",
+  "devDependencies": {
+    "@swc/core": "^1.15.21",
+    "@swc/helpers": "^0.5.19",
+    "@types/node": "^24.12.0",
+    "@yumecraft/biome-config": "1.0.1",
+    "@yumecraft/tsconfig": "1.0.0",
+    "esbuild": "^0.27.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "exports": {
+    "./types": {
+      "import": "./dist/types/index.js",
+      "require": "./dist/types/index.cjs",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./zodSchema": {
+      "import": "./dist/zodSchema/index.js",
+      "require": "./dist/zodSchema/index.cjs",
+      "types": "./dist/zodSchema/index.d.ts"
+    }
+  },
+  "license": "GPL-3.0-only",
+  "name": "@starter/sdk",
+  "packageManager": "pnpm@10.32.1",
+  "scripts": {
+    "build": "pnpm build:types && pnpm build:js",
+    "build:js": "node scripts/build.mjs",
+    "build:types": "tsc --emitDeclarationOnly --project tsconfig.json",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "tsc": "tsc --noEmit"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "version": "1.0.0"
+}

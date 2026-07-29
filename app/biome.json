@@ -1,0 +1,8 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "extends": ["@yumecraft/biome-config"],
+  "files": {
+    "includes": ["!src/routeTree.gen.ts"]
+  },
+  "root": false
+}

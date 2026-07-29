@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["NPM_GITHUB_AUTH_TOKEN"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "env": ["VITE_CLERK_PUBLISHABLE_KEY", "VITE_API_BASE_URL"],
+      "outputs": ["dist/**"]
+    },
+    "lint": { "outputs": [] },
+    "lint:fix": { "cache": false, "outputs": [] },
+    "tsc": { "dependsOn": ["^build"], "outputs": [] }
+  }
+}

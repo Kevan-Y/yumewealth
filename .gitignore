@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+coverage
+out
+
+# TypeScript
+*.tsbuildinfo
+
+# Turbo
+.turbo
+
+# Env files
+.env
+.env.*
+!.env.example
+!.envTemplate
+
+# Vercel / Next
+.vercel
+.next
+
+# Editors
+.vscode
+.idea
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pulumi
+*.pulumi
