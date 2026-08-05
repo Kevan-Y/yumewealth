@@ -1,28 +1,32 @@
 ---
-applyTo: "services/core/**"
+applyTo: 'services/core/**'
 ---
 
 # Backend Rules (`services/core/`)
 
 ## Before Committing
-- Always run `pnpm test:run` from `services/core/` to verify no tests are broken.
-- Run `pnpm tsc` from `services/core/` to catch type errors.
-- If `@starter/sdk` imports fail, run `pnpm --filter @starter/sdk build` first.
 
-## Adding a Feature
-Every feature lives in `src/features/<name>/`. Handler → service → DynamoDB:
-1. Handler (`<name>Handler.ts`) — parse + validate input, call service, return response.
-2. Service — pure business logic, receives `RequestWithAuth`, calls DynamoDB.
-3. Never put DynamoDB calls directly in the handler.
+- Run `pnpm lint` from `services/core/` for a focused quality check.
+- Run root `pnpm lint` for the complete repository quality gate.
+- Run `pnpm tsc` and `pnpm build` from `services/core/`.
+- Backend lint policy comes from `@yumewealth/oxc-config/oxlint/node`.
+- Backend formatting comes from `@yumewealth/oxc-config/oxfmt/base`.
 
-## Error Handling
-- Throw `AppException(message, StatusCode.XXX)` — `app.onError` serializes it automatically.
-- Use `ErrorMessage[StatusCode.XXX].genericXxx` for standard messages, never raw strings.
+## Structure
 
-## DynamoDB
-- All writes that touch multiple items **must** use `TransactWriteCommand`.
-- Access pattern is always `PK = USER#<clerkUserId>` — never query without this.
+- `src/app.ts` owns the Hono application and routes.
+- `src/index.ts` owns Node.js process startup through `@hono/node-server`.
+- Keep route definitions independent from process startup so the app can be
+  tested without opening a network port.
+- The server uses `PORT` when provided and defaults to port `3001`.
 
-## Testing
-- Test files live in `src/features/<name>/__tests__/`.
-- Use `vitest` — no jest globals; import `describe`, `it`, `expect` from `vitest`.
+## Scripts
+
+- `pnpm start` runs the server once.
+- `pnpm dev` watches source files and restarts the server.
+- `pnpm debug` watches source files with the Node inspector enabled.
+
+## Docker Exercise
+
+`Dockerfile` is intentionally comments-only. It is a learner exercise, not a
+working image definition. Do not complete it unless the user explicitly asks.

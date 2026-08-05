@@ -1,4 +1,4 @@
-name: "🔍 CI"
+name: '🔍 CI'
 
 # TODO: Uncomment when project is ready.
 # on:
@@ -8,34 +8,31 @@ on: workflow_dispatch
 
 jobs:
   ci:
-    name: "🔍 Lint · Type check · Test"
+    name: '🔍 Lint · Type check'
     runs-on: ubuntu-latest
     env:
       NPM_GITHUB_AUTH_TOKEN: ${{ secrets.NPM_GITHUB_AUTH_TOKEN }}
     steps:
-      - name: "📥 Checkout"
+      - name: '📥 Checkout'
         uses: actions/checkout@v6
 
-      - name: "📦 Setup pnpm"
+      - name: '📦 Setup pnpm'
         uses: pnpm/action-setup@v5
 
-      - name: "🟢 Setup Node.js"
+      - name: '🟢 Setup Node.js'
         uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: "pnpm"
+          node-version: '24'
+          cache: 'pnpm'
 
-      - name: "📥 Install dependencies"
+      - name: '📥 Install dependencies'
         run: pnpm install --frozen-lockfile
 
-      - name: "🔨 Build SDK"
-        run: pnpm --filter @starter/sdk build
+      - name: '🔨 Build SDK'
+        run: pnpm --filter @yumewealth/sdk build
 
-      - name: "🔍 Lint"
+      - name: '🔍 Lint'
         run: pnpm lint
 
-      - name: "🔎 Type check"
+      - name: '🔎 Type check'
         run: pnpm tsc
-
-      - name: "✅ Run tests"
-        run: pnpm --filter @starter/core test:run

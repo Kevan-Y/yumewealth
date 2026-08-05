@@ -8,8 +8,5 @@
     "rootDir": "src"
   },
   "extends": "@yumecraft/tsconfig/node-swc",
-  "include": ["src"],
-  "ts-node": {
-    "swc": true
-  }
+  "include": ["src"]
 }

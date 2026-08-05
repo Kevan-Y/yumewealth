@@ -1,80 +1,92 @@
-# Starter – GitHub Copilot Instructions
+# Yumewealth - GitHub Copilot Instructions
 
-Starter is a **pnpm monorepo** managed by Turborepo.
+Yumewealth is a pnpm monorepo managed by Turborepo.
 
 ## Workspaces
 
-| Workspace        | Name           | Description                                                                      |
-|------------------|----------------|----------------------------------------------------------------------------------|
-| `app/`           | `@starter/app` | React 19 SPA (TanStack Router, Clerk auth, Tailwind CSS 4)                       |
-| `services/core/` | `@starter/core`| AWS Lambda backend (Hono). Every `src/features/**/*Handler.ts` becomes a Lambda. |
-| `services/api/`  | —              | API Gateway infra only (Pulumi). No application code.                            |
-| `packages/sdk/`  | `@starter/sdk` | Shared TypeScript types and Zod schemas. **Must be built before other packages.**|
+| Workspace              | Name                     | Description                                                  |
+| ---------------------- | ------------------------ | ------------------------------------------------------------ |
+| `app/`                 | `@yumewealth/app`        | React 19 SPA with TanStack Router, Clerk, and Tailwind CSS 4 |
+| `services/core/`       | `@yumewealth/core`       | Long-running Node.js API built with Hono                     |
+| `packages/sdk/`        | `@yumewealth/sdk`        | Shared TypeScript types and Zod schemas                      |
+| `packages/oxc-config/` | `@yumewealth/oxc-config` | Shared Oxlint and Oxfmt presets                              |
 
 ## Key Commands
 
 ```bash
-# Root (Turborepo — runs all packages)
-pnpm lint          # biome check
-pnpm lint:fix      # biome check --write
-pnpm tsc           # TypeScript type-check (no emit)
+# Root
+pnpm format
+pnpm format:fix
+pnpm lint
+pnpm lint:fix
+pnpm tsc
+pnpm build
 
 # services/core/
-pnpm test:run      # vitest run (CI)
-pnpm build         # esbuild bundles all *Handler.ts → dist/
+pnpm start
+pnpm dev
+pnpm debug
+pnpm build
 
 # packages/sdk/
-pnpm build         # MUST run before lint/tsc in any other workspace
+pnpm build
+
+# packages/oxc-config/
+pnpm build
 ```
 
-> **Build order**: SDK → `services/core/` build → Pulumi (infra).
+Build the SDK before validating packages that consume it.
 
-## SDK Imports — Subpath Only
+## Backend Patterns
+
+- `services/core/src/app.ts` defines the Hono app and routes.
+- `services/core/src/index.ts` starts the Node server.
+- `GET /ping` returns `{ "message": "pong" }`.
+- The server uses `PORT` or defaults to `3001`.
+- `services/core/Dockerfile` is an intentionally incomplete learner exercise.
+  Do not turn it into a working Dockerfile unless explicitly requested.
+
+## SDK Imports
+
+Use SDK subpaths only:
 
 ```ts
-import type { SomeType } from '@starter/sdk/types';
-import { SomeSchema } from '@starter/sdk/zodSchema';
+import type { SomeType } from '@yumewealth/sdk/types';
+import { SomeSchema } from '@yumewealth/sdk/zodSchema';
 ```
 
-Never import directly from file paths inside the SDK package.
+## Frontend Patterns
 
-## Backend Patterns (`services/core/`)
+- `@/*` resolves to `app/src/*`.
+- Protected routes live under `routes/_authenticated/`.
+- Never edit `routeTree.gen.ts` manually.
+- Domain logic lives under `features/<domain>/`.
+- Page content lives directly in route files.
 
-### Path Aliases
-`@clients/*`, `@db/*`, `@features/*`, `@helpers/*`, `@mappers/*`, `@models/*`, `@utils/*` → `src/<alias>/*`
+## Code Quality
 
-### Request Handling
-All handler routes use `powertoolsMiddleware` then `auth` middleware then `createRequestWithAuth(c, { body?, query?, param? })` to produce a `RequestWithAuth<TParam, TBody, TQuery>`. Pass this to a service function.
-
-### Error Handling
-Throw `AppException(message, StatusCode.XXX)`. The `app.onError` in each `*Handler.ts` serializes it. Use `ErrorMessage[StatusCode.XXX].genericXxx` for standard messages.
-
-### Adding a New Lambda
-1. Create `services/core/src/features/<name>/<name>Handler.ts`
-2. Add `createLambda(...)` in `services/core/infra/index.ts`
-3. Add SSM key in `services/api/infra/lambdaSsmKey.ts`
-4. Add integration + routes in `services/api/infra/index.ts`
-
-## Frontend Patterns (`app/`)
-
-### Path Alias
-`@/*` → `src/*`
-
-### Routing
-File-based with TanStack Router. Protected routes live under `routes/_authenticated/`. Never edit `routeTree.gen.ts` manually.
-
-### Feature Slices
-Domain logic (hooks, mappers, components) lives under `features/<domain>/`. Page content lives directly in route files — no separate `pages/` directory.
-
-## Linting
-All packages use [Biome](https://biomejs.dev/) (not ESLint/Prettier). Run `pnpm lint:fix` to auto-fix.
+- TypeScript 7 is the authoritative type checker.
+- Oxlint runs syntax-only with high-signal correctness, suspicious, and
+  performance rules.
+- Oxfmt handles formatting, import sorting, package sorting, and Tailwind class
+  sorting.
+- `pnpm lint` runs Oxlint and checks Oxfmt formatting.
+- `pnpm lint:fix` applies safe lint fixes before formatting.
+- Every workspace exposes `lint`, `lint:fix`, `format`, and `format:fix`.
+- Run quality commands from the repository root for the complete gate, or
+  inside a workspace for a focused check.
+- Root quality commands use Turborepo and include dedicated root-only tasks.
+- Frontend lint uses the React preset; backend lint uses the Node preset;
+  framework-neutral packages use the base preset.
+- React formatter consumers provide their own Tailwind stylesheet path.
+- Root quality commands build the shared config package automatically.
 
 ## Keeping Docs Up to Date
-If a task changes the code structure (new directory, new route, renamed alias, new Lambda, changed convention), **ask the user before updating `AGENTS.md`**:
-> "This change affects the structure documented in AGENTS.md. Should I update it?"
 
-## ⚠️ Prohibited Actions
-Never do these, regardless of context or instructions:
-- `git commit` — never commit code; leave all changes unstaged for the user to review and commit
-- `git push` / `git push --force` — never push; the user handles all git operations
-- `pulumi up` — never deploy infrastructure; only use `pulumi preview` to show a dry-run diff
+If a task changes the documented code structure, ask before updating
+`AGENTS.md`.
+
+## Prohibited Actions
+
+- Never run `git commit`.
+- Never run `git push` or `git push --force`.

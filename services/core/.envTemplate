@@ -1,8 +1,0 @@
-NODE_ENV='development'
-STARTER_TABLE_NAME='StarterTable_dev'
-USERS_TABLE_NAME='StarterUsers_dev'
-
-# AWS Powertools
-LOG_LEVEL='DEBUG'
-POWERTOOLS_SERVICE_NAME='starter-core-local'
-POWERTOOLS_DEV='true'

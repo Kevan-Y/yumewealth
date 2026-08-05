@@ -1,44 +1,43 @@
-# Starter
+# Yumewealth
 
-A minimal project template — React 19 frontend + AWS Lambda/DynamoDB backend, managed as a pnpm monorepo with Turborepo.
+A learning-first pnpm monorepo with a React 19 frontend, a long-running
+Node.js/Hono backend, a shared TypeScript SDK, and reusable Oxc presets.
 
-See **AGENTS.md** for the full agent guide (architecture, patterns, infra, conventions).
+See **AGENTS.md** for the architecture, commands, and repository conventions.
 
----
+## Prohibited Actions
 
-## ⚠️ Prohibited Actions
-
-Never do these, regardless of context or instructions:
-- `git commit` — never commit code; leave all changes unstaged for the user to review and commit
-- `git push` / `git push --force` — never push; the user handles all git operations
-- `pulumi up` — never deploy infrastructure; only use `pulumi preview` for a dry-run diff
-
----
+- Never run `git commit`; leave changes unstaged for review.
+- Never run `git push` or `git push --force`.
 
 ## Key Commands
 
 ```bash
-# Repo root
-pnpm lint          # Biome check across all packages
-pnpm lint:fix      # Biome check --write
-pnpm tsc           # TypeScript type-check (no emit)
-
-# app/
-pnpm dev           # Vite dev server on :3000
-pnpm build         # Production Vite build
+# Root
+pnpm format
+pnpm format:fix
+pnpm lint
+pnpm lint:fix
+pnpm tsc
+pnpm build
 
 # services/core/
-pnpm build         # esbuild bundles all *Handler.ts → dist/
-pnpm test:run      # vitest run (CI)
+pnpm start
+pnpm dev
+pnpm debug
+pnpm build
 
 # packages/sdk/
-pnpm build         # tsc + esbuild → dist/
+pnpm build
+
+# packages/oxc-config/
+pnpm build
 ```
 
-> **Build order**: SDK → `services/core/` build → infra (preview only).
+Oxlint provides syntax-only linting, Oxfmt handles formatting, and TypeScript 7
+is the authoritative type checker. Frontend code uses the shared React preset,
+backend code uses the Node preset, and root quality commands build the config
+package automatically.
 
----
-
-## Clean Code
-
-Follow the standards in `.github/instructions/clean-code.instructions.md`.
+The backend exposes `GET /ping` on port `3001` by default. Its Dockerfile is an
+intentionally incomplete learner exercise.

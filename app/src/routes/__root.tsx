@@ -11,7 +11,7 @@ import type * as React from 'react';
 
 import appCss from '../styles/app.css?url';
 
-const SITE_TITLE = 'Starter';
+const SITE_TITLE = 'Yumewealth';
 const SITE_DESCRIPTION = 'Your app description here.';
 
 const queryClient = new QueryClient({

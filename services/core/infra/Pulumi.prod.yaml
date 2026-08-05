@@ -1,6 +1,0 @@
-config:
-  environment: prod
-  aws:
-    region: us-east-1
-  stackTag: starter/core
-  logLevel: INFO

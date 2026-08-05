@@ -1,115 +1,96 @@
-# starter
+# Yumewealth
 
-A minimal project template. Replace `starter` with your project name to get started.
+A learning-first project that can grow into a product. It uses a React frontend,
+a small long-running Hono API, a shared TypeScript SDK, and reusable quality
+presets in a pnpm monorepo.
 
 ## Stack
 
-**Backend**: AWS Lambda · API Gateway · DynamoDB · Pulumi · Hono · TypeScript  
-**Frontend**: Vercel · TanStack Start · React · Tailwind CSS 4 · shadcn/ui · Vite · Clerk
+- Frontend: React 19, TanStack Start, Tailwind CSS 4, Clerk
+- Backend: Hono, Node.js, TypeScript 7
+- Shared contracts: TypeScript and Zod
+- Tooling: pnpm, Turborepo, Oxlint, Oxfmt
+
+## Workspaces
+
+| Directory              | Package                  | Purpose                    |
+| ---------------------- | ------------------------ | -------------------------- |
+| `app/`                 | `@yumewealth/app`        | Browser application        |
+| `services/core/`       | `@yumewealth/core`       | Hono HTTP server           |
+| `packages/sdk/`        | `@yumewealth/sdk`        | Shared types and schemas   |
+| `packages/oxc-config/` | `@yumewealth/oxc-config` | Shared Oxlint/Oxfmt policy |
 
 ## Getting Started
 
-1. Clone this repo and rename `starter` → your project name (global find-and-replace).
-2. Update `Pulumi.dev.yaml` and `Pulumi.prod.yaml` with your AWS region and Clerk config.
-3. Copy `.envTemplate` to `.env` in `services/core/` and fill in values.
-4. Copy `app/.env.example` to `app/.env.local` and fill in values.
-5. Run `pnpm install` from the root.
-6. Build the SDK: `pnpm --filter @starter/sdk build`
+```bash
+pnpm install
+pnpm --filter @yumewealth/core dev
+```
+
+The API listens on `http://localhost:3001` by default. Verify it in another
+terminal:
+
+```bash
+curl http://localhost:3001/ping
+```
+
+Expected response:
+
+```json
+{ "message": "pong" }
+```
+
+To run the frontend:
+
+```bash
+cp app/.env.example app/.env.local
+pnpm --filter @yumewealth/app dev
+```
 
 ## Commands
 
 ```bash
-# Root (Turborepo)
-pnpm lint          # Biome check across all packages
-pnpm lint:fix      # Biome check --write
-pnpm tsc           # TypeScript type-check (no emit)
-
-# app/
-pnpm dev           # Vite dev server on :3000
-pnpm build         # Production Vite build
+# Root
+pnpm build
+pnpm format
+pnpm format:fix
+pnpm lint
+pnpm lint:fix
+pnpm tsc
 
 # services/core/
-pnpm build         # esbuild bundles all *Handler.ts → dist/
-pnpm test:run      # vitest run (CI)
+pnpm start       # Run once
+pnpm dev         # Watch and restart
+pnpm debug       # Watch with the Node inspector
+pnpm build       # Compile TypeScript to dist/
 
 # packages/sdk/
-pnpm build         # tsc declarations + esbuild JS → dist/
-
-# Pulumi (dry-run only — never run pulumi up locally)
-cd services/core/infra && pulumi preview
-cd services/api/infra  && pulumi preview
+pnpm build
 ```
 
-## Build Order
+Each workspace exposes `pnpm lint`, `pnpm lint:fix`, `pnpm format`, and
+`pnpm format:fix` for focused local checks. Root commands use Turborepo to run
+the corresponding task across every workspace plus root-only files.
 
-SDK → `services/core/` build → Pulumi infra (preview only).
+`pnpm lint` runs syntax-only Oxlint rules and checks Oxfmt formatting.
+TypeScript 7 remains the authoritative type checker through `pnpm tsc`.
+`pnpm lint:fix` applies safe lint fixes before formatting the repository.
+Quality commands build `@yumewealth/oxc-config` automatically.
 
-## Renaming from `starter`
+## Shared Oxc Presets
 
-This template uses `starter` as a placeholder throughout. Follow these steps every time you create a new project from it.
+`@yumewealth/oxc-config` exports framework-neutral, React, and Node Oxlint
+presets plus base and React Oxfmt presets. Frontend consumers provide their own
+Tailwind stylesheet path; backend consumers do not load React rules.
 
-### Step 1 — Decide your names
+The package is local and private until it moves to the future publishing
+organization. See `packages/oxc-config/README.md` for imports and publishing
+steps.
 
-| Placeholder | What to use | Example |
-|-------------|-------------|---------|
-| `starter` | project name, **lowercase, underscores** | `nova` |
-| `@starter/` | npm scope + package | `@nova/` |
-| `Starter` | project name, **title case** | `Nova` |
-| `starter-api` | Clerk JWT audience slug | `nova-api` |
+Set `PORT` to override the backend's default port.
 
-### Step 2 — Global find-and-replace
+## Docker Exercise
 
-Run these in order (order matters — do `@starter/` before `starter`):
-
-```bash
-# 1. npm scope (must come first to avoid double-replacing)
-grep -r "@starter/" --include="*.ts" --include="*.tsx" --include="*.json" --include="*.yaml" --include="*.yml" --include="*.md" -l | xargs sed -i 's/@starter\//@nova\//g'
-
-# 2. lowercase slug (package names, Pulumi project names, SSM prefixes, tags)
-grep -r "starter" --include="*.ts" --include="*.tsx" --include="*.json" --include="*.yaml" --include="*.yml" --include="*.md" -l | xargs sed -i 's/starter/nova/g'
-
-# 3. title case (UI labels, doc headings)
-grep -r "Starter" --include="*.ts" --include="*.tsx" --include="*.md" -l | xargs sed -i 's/Starter/Nova/g'
-```
-
-> On macOS, add `''` after `-i`: `sed -i '' 's/.../.../'`
-
-### Step 3 — Files to verify manually
-
-These files need review beyond a simple text replacement:
-
-| File | What to update |
-|------|---------------|
-| `services/core/infra/Pulumi.dev.yaml` | `aws.region`, `stackTag` |
-| `services/core/infra/Pulumi.prod.yaml` | `aws.region`, `stackTag` |
-| `services/api/infra/Pulumi.dev.yaml` | `aws.region`, `clerk.issuerUrl`, `clerk.audience`, `stackTag` |
-| `services/api/infra/Pulumi.prod.yaml` | `aws.region`, `clerk.issuerUrl`, `clerk.audience`, `stackTag` |
-| `services/core/.envTemplate` | Table names, `POWERTOOLS_SERVICE_NAME` |
-| `app/.env.example` | `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_API_BASE_URL` |
-| `app/src/routes/__root.tsx` | `SITE_TITLE`, `SITE_DESCRIPTION` |
-| `app/src/routes/index.tsx` | Hero text, tagline |
-| `README.md` | Project title and description |
-| `AGENTS.md` | Project title |
-| `CLAUDE.md` | Project title |
-
-### Step 4 — Clerk JWT template
-
-In the Clerk dashboard, create a JWT Template named after your project (e.g. `nova`) with:
-```json
-{ "aud": "nova-api" }
-```
-Then update `getToken({ template: 'nova' })` in your frontend API calls.
-
-### Step 5 — Verify
-
-```bash
-pnpm install
-pnpm --filter @nova/sdk build
-pnpm lint
-pnpm tsc
-```
-
-No remaining `starter` references should appear:
-```bash
-grep -r "starter" --include="*.ts" --include="*.tsx" --include="*.json" --include="*.yaml" --include="*.md" . --exclude-dir=node_modules --exclude-dir=.git
-```
+`services/core/Dockerfile` contains comments and TODO prompts only. It is
+intentionally not runnable so a learner can practice containerizing the Hono
+server.

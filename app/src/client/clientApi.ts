@@ -1,11 +1,11 @@
 /**
- * Generic API client for the Starter backend.
+ * Generic API client for the Yumewealth backend.
  *
  * `VITE_API_BASE_URL` must be set in `.env.local`, e.g.:
- *   VITE_API_BASE_URL=https://api.example.com/v1
+ * VITE_API_BASE_URL=http://localhost:3001
  *
- * Obtain a Clerk token before making authenticated requests:
- *   const token = await getToken({ template: 'starter' });
+ * Obtain a Clerk token before making authenticated requests: const token =
+ * await getToken({ template: 'yumewealth' });
  */
 
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string) ?? '';

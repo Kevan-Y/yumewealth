@@ -1,15 +1,27 @@
 {
+  "name": "@yumewealth/app",
   "author": "Kevan-Y",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite dev",
+    "format": "oxfmt --check .",
+    "format:fix": "oxfmt .",
+    "lint": "oxlint --deny-warnings --report-unused-disable-directives . && oxfmt --check .",
+    "lint:fix": "oxlint --fix . && oxfmt .",
+    "preview": "vite preview",
+    "tsc": "tsc --noEmit"
+  },
   "dependencies": {
     "@clerk/tanstack-react-start": "^1.0.8",
     "@fontsource-variable/geist": "^5.2.8",
-    "@starter/sdk": "workspace:*",
     "@tailwindcss/vite": "^4.2.2",
     "@tanstack/react-form": "^1.29.0",
     "@tanstack/react-query": "^5.99.0",
     "@tanstack/react-router": "^1.168.13",
     "@tanstack/react-start": "^1.167.20",
     "@vercel/analytics": "^2.0.1",
+    "@yumewealth/sdk": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.8.0",
@@ -27,19 +39,9 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "@yumecraft/biome-config": "1.0.1",
     "@yumecraft/tsconfig": "1.0.0",
-    "typescript": "^6.0.2",
+    "@yumewealth/oxc-config": "workspace:*",
+    "typescript": "^7.0.2",
     "vite": "^8.0.8"
-  },
-  "name": "@starter/app",
-  "scripts": {
-    "build": "vite build",
-    "dev": "vite dev",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
-    "preview": "vite preview",
-    "tsc": "tsc --noEmit"
-  },
-  "type": "module"
+  }
 }

@@ -33,6 +33,3 @@ out
 # OS
 .DS_Store
 Thumbs.db
-
-# Pulumi
-*.pulumi

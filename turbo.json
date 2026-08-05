@@ -7,8 +7,42 @@
       "env": ["VITE_CLERK_PUBLISHABLE_KEY", "VITE_API_BASE_URL"],
       "outputs": ["dist/**"]
     },
-    "lint": { "outputs": [] },
-    "lint:fix": { "cache": false, "outputs": [] },
+    "format": {
+      "dependsOn": ["@yumewealth/oxc-config#build", "//#format:root"],
+      "outputs": []
+    },
+    "format:fix": {
+      "cache": false,
+      "dependsOn": ["@yumewealth/oxc-config#build", "//#format:fix:root"],
+      "outputs": []
+    },
+    "lint": {
+      "dependsOn": ["@yumewealth/oxc-config#build", "//#lint:root"],
+      "outputs": []
+    },
+    "lint:fix": {
+      "cache": false,
+      "dependsOn": ["@yumewealth/oxc-config#build", "//#lint:fix:root"],
+      "outputs": []
+    },
+    "//#format:fix:root": {
+      "cache": false,
+      "dependsOn": ["@yumewealth/oxc-config#build"],
+      "outputs": []
+    },
+    "//#format:root": {
+      "dependsOn": ["@yumewealth/oxc-config#build"],
+      "outputs": []
+    },
+    "//#lint:fix:root": {
+      "cache": false,
+      "dependsOn": ["@yumewealth/oxc-config#build"],
+      "outputs": []
+    },
+    "//#lint:root": {
+      "dependsOn": ["@yumewealth/oxc-config#build"],
+      "outputs": []
+    },
     "tsc": { "dependsOn": ["^build"], "outputs": [] }
   }
 }

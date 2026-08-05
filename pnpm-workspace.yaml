@@ -4,9 +4,7 @@ packages:
   - services/*
 
 onlyBuiltDependencies:
-  - '@biomejs/biome'
   - '@clerk/shared'
-  - '@swc/core'
   - esbuild
   - msw
   - protobufjs

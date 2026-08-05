@@ -1,4 +1,4 @@
-name: "Copilot Setup Steps"
+name: 'Copilot Setup Steps'
 
 # TODO: Uncomment when project is ready.
 # on:
@@ -19,22 +19,22 @@ jobs:
       contents: read
 
     steps:
-      - name: "📥 Checkout"
+      - name: '📥 Checkout'
         uses: actions/checkout@v6
 
-      - name: "📦 Setup pnpm"
+      - name: '📦 Setup pnpm'
         uses: pnpm/action-setup@v5
 
-      - name: "🟢 Setup Node.js"
+      - name: '🟢 Setup Node.js'
         uses: actions/setup-node@v6
         with:
-          node-version: "24"
-          cache: "pnpm"
+          node-version: '24'
+          cache: 'pnpm'
 
-      - name: "📥 Install dependencies"
+      - name: '📥 Install dependencies'
         run: pnpm install --frozen-lockfile
         env:
           NPM_GITHUB_AUTH_TOKEN: ${{ secrets.NPM_GITHUB_AUTH_TOKEN }}
 
-      - name: "🔨 Build SDK"
-        run: pnpm --filter @starter/sdk build
+      - name: '🔨 Build SDK'
+        run: pnpm --filter @yumewealth/sdk build

@@ -1,5 +1,5 @@
 ---
-applyTo: "**"
+applyTo: '**'
 ---
 
 # Clean Code – Pragmatic Coding Standards
@@ -11,7 +11,7 @@ applyTo: "**"
 ## Core Principles
 
 | Principle     | Rule                                                       |
-|---------------|------------------------------------------------------------|
+| ------------- | ---------------------------------------------------------- |
 | **SRP**       | Single Responsibility — each function/class does ONE thing |
 | **DRY**       | Don't Repeat Yourself — extract duplicates, reuse          |
 | **KISS**      | Keep It Simple — simplest solution that works              |
@@ -23,7 +23,7 @@ applyTo: "**"
 ## Naming Rules
 
 | Element       | Convention                                            |
-|---------------|-------------------------------------------------------|
+| ------------- | ----------------------------------------------------- |
 | **Variables** | Reveal intent: `userCount` not `n`                    |
 | **Functions** | Verb + noun: `getUserById()` not `user()`             |
 | **Booleans**  | Question form: `isActive`, `hasPermission`, `canEdit` |
@@ -33,19 +33,19 @@ applyTo: "**"
 
 ## Function Rules
 
-| Rule                | Description                           |
-|---------------------|---------------------------------------|
-| **Small**           | Max 20 lines, ideally 5–10            |
-| **One Thing**       | Does one thing, does it well          |
-| **Few Args**        | Max 3 arguments, prefer 0–2           |
-| **No Side Effects** | Don't mutate inputs unexpectedly      |
+| Rule                | Description                      |
+| ------------------- | -------------------------------- |
+| **Small**           | Max 20 lines, ideally 5–10       |
+| **One Thing**       | Does one thing, does it well     |
+| **Few Args**        | Max 3 arguments, prefer 0–2      |
+| **No Side Effects** | Don't mutate inputs unexpectedly |
 
 ---
 
 ## Anti-Patterns
 
-| ❌ Don't                    | ✅ Do                          |
-|----------------------------|-------------------------------|
+| ❌ Don't                   | ✅ Do                         |
+| -------------------------- | ----------------------------- |
 | Comment every line         | Delete obvious comments       |
 | Deep nesting               | Guard clauses + early returns |
 | Magic numbers              | Named constants               |
@@ -57,7 +57,7 @@ applyTo: "**"
 ## 🔴 Before Editing ANY File — Think First
 
 | Question                        | Why                       |
-|---------------------------------|---------------------------|
+| ------------------------------- | ------------------------- |
 | **What imports this file?**     | They might break          |
 | **What does this file import?** | Interface changes cascade |
 | **What tests cover this?**      | Tests might fail          |
@@ -68,4 +68,3 @@ applyTo: "**"
 
 - `git commit` — never commit; leave all changes for the user to review and commit
 - `git push` — never push; the user owns all git operations
-- `pulumi up` — never deploy; only `pulumi preview` for a dry-run diff

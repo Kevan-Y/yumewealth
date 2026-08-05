@@ -19,13 +19,13 @@ function LandingPage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-white px-4">
       <div className="max-w-lg space-y-8 text-center">
-        <h1 className="font-bold text-6xl text-gray-900 tracking-tight">
-          Starter
+        <h1 className="text-6xl font-bold tracking-tight text-gray-900">
+          Yumewealth
         </h1>
-        <p className="text-gray-500 text-xl">Your tagline here.</p>
+        <p className="text-xl text-gray-500">Your tagline here.</p>
         <SignInButton forceRedirectUrl="/dashboard" mode="modal">
           <button
-            className="inline-flex items-center gap-2 rounded-2xl bg-gray-900 px-8 py-4 font-semibold text-lg text-white shadow-sm transition hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-900 focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gray-900 px-8 py-4 text-lg font-semibold text-white shadow-sm transition hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
             type="button"
           >
             Get started
