@@ -94,3 +94,8 @@ Set `PORT` to override the backend's default port.
 `services/core/Dockerfile` contains comments and TODO prompts only. It is
 intentionally not runnable so a learner can practice containerizing the Hono
 server.
+
+## Backend CRUD Exercise
+
+See [`services/core/EXERCISE.md`](services/core/EXERCISE.md) for a guided
+in-memory transaction CRUD API exercise.
