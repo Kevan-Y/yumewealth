@@ -1,4 +1,4 @@
-import reactConfig from '@yumewealth/oxc-config/oxlint/react';
+import reactConfig from '@yumecraft/oxc-config/oxlint/react';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({

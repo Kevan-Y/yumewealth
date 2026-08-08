@@ -1,3 +1,3 @@
-import nodeConfig from '@yumewealth/oxc-config/oxlint/node';
+import nodeConfig from '@yumecraft/oxc-config/oxlint/node';
 
 export default nodeConfig;

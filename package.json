@@ -8,7 +8,6 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
-    "build:oxc-config": "pnpm --filter @yumewealth/oxc-config build",
     "format": "turbo run format",
     "format:fix": "turbo run format:fix",
     "format:fix:root": "oxfmt .github AGENTS.md CLAUDE.md README.md package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json oxlint.config.ts oxfmt.config.ts",
@@ -25,7 +24,7 @@
     "turbo": "^2.9.6"
   },
   "devDependencies": {
-    "@yumewealth/oxc-config": "workspace:*",
+    "@yumecraft/oxc-config": "^0.1.0",
     "oxfmt": "0.62.0",
     "oxlint": "^1.77.0",
     "typescript": "^7.0.2"

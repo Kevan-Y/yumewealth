@@ -1,4 +1,4 @@
-import baseConfig from '@yumewealth/oxc-config/oxlint/base';
+import baseConfig from '@yumecraft/oxc-config/oxlint/base';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
