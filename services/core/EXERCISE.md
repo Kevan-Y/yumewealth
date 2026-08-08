@@ -27,7 +27,19 @@ The client sends every field except `id` when creating a transaction.
 
 ## Step 1: Run the Existing Server
 
-From the repository root, install dependencies:
+Before installing dependencies, make sure you have authenticated with GitHub
+Packages. The project depends on `@yumecraft/oxc-config`, which is a private
+package hosted there.
+
+Follow the **GitHub Packages Setup** section in the project
+[README](../../README.md) to:
+
+1. Generate a GitHub personal access token with the `read:packages` scope.
+2. Export `NPM_GITHUB_AUTH_TOKEN` in your shell profile
+   (macOS/Linux: `~/.zshrc`; Windows: PowerShell user environment variable).
+3. Verify the `.npmrc` at the project root is untouched.
+
+Once the token is set, install dependencies from the repository root:
 
 ```bash
 pnpm install

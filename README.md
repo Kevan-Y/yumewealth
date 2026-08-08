@@ -13,12 +13,67 @@ presets in a pnpm monorepo.
 
 ## Workspaces
 
-| Directory              | Package                  | Purpose                    |
-| ---------------------- | ------------------------ | -------------------------- |
-| `app/`                 | `@yumewealth/app`        | Browser application        |
-| `services/core/`       | `@yumewealth/core`       | Hono HTTP server           |
-| `packages/sdk/`        | `@yumewealth/sdk`        | Shared types and schemas   |
-| `packages/oxc-config/` | `@yumewealth/oxc-config` | Shared Oxlint/Oxfmt policy |
+| Directory        | Package            | Purpose                  |
+| ---------------- | ------------------ | ------------------------ |
+| `app/`           | `@yumewealth/app`  | Browser application      |
+| `services/core/` | `@yumewealth/core` | Hono HTTP server         |
+| `packages/sdk/`  | `@yumewealth/sdk`  | Shared types and schemas |
+
+The shared Oxlint/Oxfmt presets come from the published
+`@yumecraft/oxc-config` package hosted on GitHub Packages (see setup below).
+
+## GitHub Packages Setup
+
+`@yumecraft/oxc-config` is published to GitHub Packages. You must authenticate
+before running `pnpm install`.
+
+### Step 1 — Generate a GitHub personal access token
+
+1. Go to **GitHub → Settings → Developer settings → Personal access tokens →
+   Tokens (classic)**.
+2. Click **Generate new token (classic)**.
+3. Give it a name (e.g., `yumewealth-packages`).
+4. Select the **`read:packages`** scope only.
+5. Click **Generate token** and copy the value — you will not see it again.
+
+### Step 2 — Set the environment variable
+
+**macOS / Linux** — add to your shell profile (`~/.zshrc`, `~/.bash_profile`,
+or `~/.bashrc`):
+
+```bash
+export NPM_GITHUB_AUTH_TOKEN=ghp_your_token_here
+```
+
+Reload the shell:
+
+```bash
+source ~/.zshrc   # or source ~/.bash_profile
+```
+
+**Windows (PowerShell)** — set it for the current user permanently:
+
+```powershell
+[System.Environment]::SetEnvironmentVariable(
+  "NPM_GITHUB_AUTH_TOKEN",
+  "ghp_your_token_here",
+  "User"
+)
+```
+
+Close and reopen your terminal so the variable is picked up.
+
+### Step 3 — Verify `.npmrc`
+
+The project root already contains an `.npmrc` that reads the token
+automatically:
+
+```ini
+@yumecraft:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_GITHUB_AUTH_TOKEN}
+```
+
+You do not need to edit this file.
 
 ## Getting Started
 
@@ -79,13 +134,12 @@ Quality commands build `@yumewealth/oxc-config` automatically.
 
 ## Shared Oxc Presets
 
-`@yumewealth/oxc-config` exports framework-neutral, React, and Node Oxlint
+`@yumecraft/oxc-config` exports framework-neutral, React, and Node Oxlint
 presets plus base and React Oxfmt presets. Frontend consumers provide their own
 Tailwind stylesheet path; backend consumers do not load React rules.
 
-The package is local and private until it moves to the future publishing
-organization. See `packages/oxc-config/README.md` for imports and publishing
-steps.
+The package is published to GitHub Packages — see the setup section above for
+how to authenticate before installing.
 
 Set `PORT` to override the backend's default port.
 
