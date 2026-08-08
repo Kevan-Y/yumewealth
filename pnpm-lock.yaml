@@ -15,9 +15,9 @@ importers:
         specifier: ^2.9.6
         version: 2.9.15
     devDependencies:
-      '@yumewealth/oxc-config':
-        specifier: workspace:*
-        version: link:packages/oxc-config
+      '@yumecraft/oxc-config':
+        specifier: ^0.1.0
+        version: 0.1.0(oxfmt@0.62.0)(oxlint@1.77.0)
       oxfmt:
         specifier: 0.62.0
         version: 0.62.0
@@ -103,30 +103,18 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.0.1
         version: 6.0.2(vite@8.0.14(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.22.3))
+      '@yumecraft/oxc-config':
+        specifier: ^0.1.0
+        version: 0.1.0(oxfmt@0.62.0)(oxlint@1.77.0)
       '@yumecraft/tsconfig':
         specifier: 1.0.0
         version: 1.0.0
-      '@yumewealth/oxc-config':
-        specifier: workspace:*
-        version: link:../packages/oxc-config
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
       vite:
         specifier: ^8.0.8
         version: 8.0.14(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.22.3)
-
-  packages/oxc-config:
-    devDependencies:
-      oxfmt:
-        specifier: 0.62.0
-        version: 0.62.0
-      oxlint:
-        specifier: ^1.77.0
-        version: 1.77.0
-      typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
 
   packages/sdk:
     dependencies:
@@ -137,12 +125,12 @@ importers:
       '@types/node':
         specifier: ^24.12.0
         version: 24.12.4
+      '@yumecraft/oxc-config':
+        specifier: ^0.1.0
+        version: 0.1.0(oxfmt@0.62.0)(oxlint@1.77.0)
       '@yumecraft/tsconfig':
         specifier: 1.0.0
         version: 1.0.0
-      '@yumewealth/oxc-config':
-        specifier: workspace:*
-        version: link:../oxc-config
       esbuild:
         specifier: ^0.27.4
         version: 0.27.7
@@ -162,12 +150,12 @@ importers:
       '@types/node':
         specifier: ^24.12.0
         version: 24.12.4
+      '@yumecraft/oxc-config':
+        specifier: ^0.1.0
+        version: 0.1.0(oxfmt@0.62.0)(oxlint@1.77.0)
       '@yumecraft/tsconfig':
         specifier: 1.0.0
         version: 1.0.0
-      '@yumewealth/oxc-config':
-        specifier: workspace:*
-        version: link:../../packages/oxc-config
       tsx:
         specifier: ^4.21.0
         version: 4.22.3
@@ -2344,6 +2332,13 @@ packages:
         optional: true
       babel-plugin-react-compiler:
         optional: true
+
+  '@yumecraft/oxc-config@0.1.0':
+    resolution: {integrity: sha512-PBZ9CWWvyvGlnIpLq+f1TMPW/Ht1bhN2nmqIVd8XussfMVtmDU6P/Ygt9lgZ7zBFBmi3iwedkkfrGEnnefZ6Lw==, tarball: https://npm.pkg.github.com/download/@yumecraft/oxc-config/0.1.0/0d77c68be819c47acfe7617f5ca0752012422c92}
+    engines: {node: '>=24'}
+    peerDependencies:
+      oxfmt: '>=0.62.0 <0.63.0'
+      oxlint: '>=1.77.0 <2.0.0'
 
   '@yumecraft/tsconfig@1.0.0':
     resolution: {integrity: sha512-0QLOr2yqG3MNWfqQkyfPZoqJf7vL7L2c8FU/mQYqm8Gf0QJdnP9ZqZZ3fF2nf9qNzeGoaz2nrveTt/QsH2nebw==, tarball: https://npm.pkg.github.com/download/@yumecraft/tsconfig/1.0.0/f8d6561a09d25b20ef319b518572f0bcdb66214e}
@@ -5818,6 +5813,11 @@ snapshots:
     dependencies:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.0.14(@types/node@24.12.4)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.22.3)
+
+  '@yumecraft/oxc-config@0.1.0(oxfmt@0.62.0)(oxlint@1.77.0)':
+    dependencies:
+      oxfmt: 0.62.0
+      oxlint: 1.77.0
 
   '@yumecraft/tsconfig@1.0.0': {}
 

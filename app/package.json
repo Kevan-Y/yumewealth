@@ -39,8 +39,8 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "@yumecraft/oxc-config": "^0.1.0",
     "@yumecraft/tsconfig": "1.0.0",
-    "@yumewealth/oxc-config": "workspace:*",
     "typescript": "^7.0.2",
     "vite": "^8.0.8"
   }

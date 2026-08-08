@@ -1,4 +1,4 @@
-import baseConfig from '@yumewealth/oxc-config/oxfmt/base';
+import baseConfig from '@yumecraft/oxc-config/oxfmt/base';
 import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
