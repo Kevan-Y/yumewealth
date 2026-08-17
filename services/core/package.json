@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.0",
+    "csv-parse": "^7.0.2",
+    "csv-stringify": "^6.8.3",
     "hono": "^4.12.14"
   },
   "devDependencies": {
