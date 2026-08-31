@@ -137,21 +137,21 @@ already knows the backend's base URL, so you only need to pass the path.
 ### Accounts API
 
 | Action           | Method   | Path            | Request Body                     | Response        |
-| ---------------- | -------- | --------------- | --------------------------------- | --------------- |
-| Get All Accounts | `GET`    | `/accounts`     | —                                  | `Account[]`     |
-| Get One Account  | `GET`    | `/accounts/:id` | —                                  | `Account`       |
-| Create Account   | `POST`   | `/accounts`     | `{ name: string, type: string }`   | `Account` (201) |
-| Update Account   | `PUT`    | `/accounts/:id` | `{ name: string, type: string }`   | `Account` (200) |
-| Delete Account   | `DELETE` | `/accounts/:id` | —                                  | 204 No Content  |
+| ---------------- | -------- | --------------- | -------------------------------- | --------------- |
+| Get All Accounts | `GET`    | `/accounts`     | —                                | `Account[]`     |
+| Get One Account  | `GET`    | `/accounts/:id` | —                                | `Account`       |
+| Create Account   | `POST`   | `/accounts`     | `{ name: string, type: string }` | `Account` (201) |
+| Update Account   | `PUT`    | `/accounts/:id` | `{ name: string, type: string }` | `Account` (200) |
+| Delete Account   | `DELETE` | `/accounts/:id` | —                                | 204 No Content  |
 
 ### Transactions API
 
-| Action                   | Method   | Path                          | Request Body                                                                                  | Response            |
-| ------------------------ | -------- | ----------------------------- | ---------------------------------------------------------------------------------------------- | ------------------- |
-| Get Account Transactions | `GET`    | `/accounts/:id/transactions`  | —                                                                                                | `Transaction[]`     |
-| Create Transaction       | `POST`   | `/transactions`               | `{ accountId: string, name: string, category: string, amount: number, description: string }`    | `Transaction` (201) |
-| Update Transaction       | `PUT`    | `/transactions/:id`           | `{ accountId: string, name: string, category: string, amount: number, description: string }`    | `Transaction` (200) |
-| Delete Transaction       | `DELETE` | `/transactions/:id`           | —                                                                                                | 204 No Content      |
+| Action                   | Method   | Path                         | Request Body                                                                                 | Response            |
+| ------------------------ | -------- | ---------------------------- | -------------------------------------------------------------------------------------------- | ------------------- |
+| Get Account Transactions | `GET`    | `/accounts/:id/transactions` | —                                                                                            | `Transaction[]`     |
+| Create Transaction       | `POST`   | `/transactions`              | `{ accountId: string, name: string, category: string, amount: number, description: string }` | `Transaction` (201) |
+| Update Transaction       | `PUT`    | `/transactions/:id`          | `{ accountId: string, name: string, category: string, amount: number, description: string }` | `Transaction` (200) |
+| Delete Transaction       | `DELETE` | `/transactions/:id`          | —                                                                                            | 204 No Content      |
 
 The shared `Account` and `Transaction` TypeScript types live in
 `@yumewealth/sdk/types` — import them instead of redefining your own.
