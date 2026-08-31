@@ -7,6 +7,7 @@ const CSV_PATH = 'transactions.csv';
 
 export interface Transaction {
   id: string;
+  accountId: string;
   name: string;
   category: string;
   amount: number;
@@ -34,11 +35,11 @@ export class CsvDb {
     return records;
   }
 
-  public async getIndexTransactiosByIndex(id: string) {
+  public async getIndexTransactionByID(id: string) {
     return (await this.getTransactions()).findIndex((x) => x.id === id);
   }
 
-  public async getTransactionsByID(id: string) {
+  public async getTransactionByID(id: string) {
     return (await this.getTransactions()).find((x) => x.id === id);
   }
 
@@ -53,7 +54,7 @@ export class CsvDb {
 
     const csvLine = stringify([transaction], {
       header: !fileExists,
-      columns: ['id', 'name', 'category', 'amount', 'description'],
+      columns: ['id', 'accountId', 'name', 'category', 'amount', 'description'],
     });
 
     await appendFile(CSV_PATH, csvLine, 'utf-8');
@@ -62,7 +63,7 @@ export class CsvDb {
   private async writeAll(transactions: Transaction[]) {
     const csv = stringify(transactions, {
       header: true,
-      columns: ['id', 'name', 'category', 'amount', 'description'],
+      columns: ['id', 'accountId', 'name', 'category', 'amount', 'description'],
     });
     await writeFile(CSV_PATH, csv, 'utf8');
   }
@@ -72,10 +73,11 @@ export class CsvDb {
     data: Omit<Transaction, 'id'>,
   ): Promise<Transaction | null> {
     const transactions = await this.getTransactions();
-    const transaction = transactions.find((x) => x.id === id);
+    const transaction = await this.getTransactionByID(id);
 
     if (!transaction) return null;
 
+    transaction.accountId = data.accountId;
     transaction.name = data.name;
     transaction.category = data.category;
     transaction.amount = data.amount;
@@ -89,7 +91,7 @@ export class CsvDb {
   public async deleteTransaction(id: string): Promise<boolean> {
     const transactions = await this.getTransactions();
 
-    const index = transactions.findIndex((x) => x.id === id);
+    const index = await this.getIndexTransactionByID(id);
 
     if (index === -1) return false;
 
