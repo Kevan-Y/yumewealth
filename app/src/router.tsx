@@ -1,18 +1,27 @@
-import { createRouter } from '@tanstack/react-router';
+import { createBrowserRouter } from 'react-router-dom';
 
-import { routeTree } from './routeTree.gen';
+import { Layout } from './components/Layout';
+import { AccountDetailPage } from './pages/AccountDetailPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
 
-export function getRouter() {
-  const router = createRouter({
-    routeTree,
-    scrollRestoration: true,
-  });
-
-  return router;
-}
-
-declare module '@tanstack/react-router' {
-  interface Register {
-    router: ReturnType<typeof getRouter>;
-  }
-}
+export const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <HomePage />,
+      },
+      {
+        path: 'accounts/:id',
+        element: <AccountDetailPage />,
+      },
+      {
+        path: 'contact',
+        element: <ContactPage />,
+      },
+    ],
+  },
+]);
