@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1650" viewBox="0 0 1400 1650" font-family="Helvetica, Arial, sans-serif">
+  <style>
+    .panel { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 4; }
+    .card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .btn { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.5; }
+    .btn-danger { fill: #fee2e2; stroke: #ef4444; stroke-width: 1.5; }
+    .label { fill: #334155; font-size: 14px; }
+    .title { fill: #0f172a; font-size: 20px; font-weight: bold; }
+    .subtitle { fill: #64748b; font-size: 12px; }
+    .section-title { fill: #1d4ed8; font-size: 18px; font-weight: bold; }
+    .row { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.5; }
+    .overlay { fill: #0f172a; opacity: 0.35; }
+    .modal { fill: #ffffff; stroke: #64748b; stroke-width: 2; }
+  </style>
+
+  <!-- ============ HOME PAGE ============ -->
+  <text x="30" y="30" class="section-title">1. Home Page ( / )</text>
+  <rect x="20" y="45" width="900" height="560" class="panel" rx="12"/>
+
+  <!-- Nav bar -->
+  <rect x="20" y="45" width="900" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="12"/>
+  <circle cx="55" cy="75" r="16" fill="#2563eb"/>
+  <text x="50" y="80" fill="#ffffff" font-size="14" font-weight="bold">Y</text>
+  <text x="80" y="80" class="label" font-weight="bold">Yumewealth</text>
+  <rect x="650" y="60" width="70" height="30" class="btn" rx="8"/>
+  <text x="665" y="80" class="label" font-size="12">Home</text>
+  <rect x="730" y="60" width="110" height="30" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="748" y="80" class="label" font-size="12">Contact Us</text>
+
+  <!-- Header row: title + add button -->
+  <text x="50" y="150" class="title">Financial Accounts</text>
+  <text x="50" y="172" class="subtitle">Manage your bank accounts, savings, credit cards, and investments.</text>
+  <rect x="770" y="130" width="130" height="42" class="btn" rx="10"/>
+  <text x="795" y="156" class="label">+ Add Account</text>
+
+  <!-- Account cards grid (3 columns) -->
+  <g>
+    <!-- Card 1 -->
+    <rect x="50" y="200" width="270" height="150" class="card" rx="14"/>
+    <circle cx="80" cy="230" r="14" fill="#dbeafe"/>
+    <rect x="270" y="216" width="24" height="24" class="btn" rx="6"/>
+    <text x="276" y="232" class="label" font-size="12">✎</text>
+    <rect x="240" y="216" width="24" height="24" class="btn-danger" rx="6"/>
+    <text x="246" y="232" class="label" font-size="12">🗑</text>
+    <text x="65" y="270" class="label" font-weight="bold">Main Checking</text>
+    <rect x="65" y="280" width="60" height="18" fill="#e2e8f0" rx="9"/>
+    <text x="72" y="293" class="subtitle" font-size="10">CHECKING</text>
+    <text x="65" y="330" class="subtitle">View transactions →</text>
+
+    <!-- Card 2 -->
+    <rect x="335" y="200" width="270" height="150" class="card" rx="14"/>
+    <circle cx="365" cy="230" r="14" fill="#dbeafe"/>
+    <rect x="555" y="216" width="24" height="24" class="btn" rx="6"/>
+    <rect x="525" y="216" width="24" height="24" class="btn-danger" rx="6"/>
+    <text x="350" y="270" class="label" font-weight="bold">Savings Vault</text>
+    <rect x="350" y="280" width="55" height="18" fill="#e2e8f0" rx="9"/>
+    <text x="357" y="293" class="subtitle" font-size="10">SAVINGS</text>
+    <text x="350" y="330" class="subtitle">View transactions →</text>
+
+    <!-- Card 3 -->
+    <rect x="620" y="200" width="270" height="150" class="card" rx="14"/>
+    <circle cx="650" cy="230" r="14" fill="#dbeafe"/>
+    <rect x="840" y="216" width="24" height="24" class="btn" rx="6"/>
+    <rect x="810" y="216" width="24" height="24" class="btn-danger" rx="6"/>
+    <text x="635" y="270" class="label" font-weight="bold">Travel Credit</text>
+    <rect x="635" y="280" width="45" height="18" fill="#e2e8f0" rx="9"/>
+    <text x="640" y="293" class="subtitle" font-size="10">CREDIT</text>
+    <text x="635" y="330" class="subtitle">View transactions →</text>
+  </g>
+
+  <text x="50" y="400" class="subtitle" font-style="italic">(clicking a card navigates to Account Detail page below)</text>
+
+  <!-- ============ ADD/EDIT ACCOUNT MODAL (popup) ============ -->
+  <text x="960" y="30" class="section-title">Add / Edit Account Modal</text>
+  <rect x="950" y="45" width="420" height="300" fill="#f1f5f9" rx="12"/>
+  <rect x="960" y="55" width="400" height="280" class="overlay" rx="8"/>
+  <rect x="1010" y="90" width="300" height="210" class="modal" rx="14"/>
+  <text x="1030" y="120" class="label" font-weight="bold" font-size="16">Add New Account</text>
+  <text x="1290" y="120" class="label">✕</text>
+  <line x1="1010" y1="132" x2="1310" y2="132" stroke="#e2e8f0"/>
+  <text x="1030" y="155" class="subtitle">Account Name</text>
+  <rect x="1030" y="162" width="260" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="1030" y="205" class="subtitle">Account Type</text>
+  <rect x="1030" y="212" width="260" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="1040" y="233" class="label" font-size="12">Checking ▾</text>
+  <rect x="1030" y="260" width="90" height="32" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="1050" y="281" class="label" font-size="12">Cancel</text>
+  <rect x="1130" y="260" width="160" height="32" class="btn" rx="8"/>
+  <text x="1150" y="281" class="label" font-size="12">Create Account</text>
+
+  <!-- ============ ACCOUNT DETAIL PAGE ============ -->
+  <text x="30" y="440" class="section-title">2. Account Detail Page ( /accounts/:id )</text>
+  <rect x="20" y="455" width="900" height="560" class="panel" rx="12"/>
+
+  <text x="50" y="500" class="subtitle">← Back to All Accounts</text>
+
+  <rect x="50" y="520" width="900" height="1" fill="none"/>
+  <text x="50" y="555" class="title">Main Checking</text>
+  <text x="50" y="577" class="subtitle">Checking · Balance: $4,230.50</text>
+  <rect x="770" y="535" width="150" height="42" class="btn" rx="10"/>
+  <text x="790" y="561" class="label">+ Add Transaction</text>
+
+  <!-- Transaction rows -->
+  <g>
+    <rect x="50" y="605" width="870" height="56" class="row" rx="10"/>
+    <text x="70" y="638" class="label" font-weight="bold">Grocery Store</text>
+    <text x="260" y="638" class="subtitle">food</text>
+    <text x="700" y="638" class="label">- $85.20</text>
+    <rect x="770" y="618" width="24" height="24" class="btn" rx="6"/>
+    <rect x="800" y="618" width="24" height="24" class="btn-danger" rx="6"/>
+
+    <rect x="50" y="670" width="870" height="56" class="row" rx="10"/>
+    <text x="70" y="703" class="label" font-weight="bold">Monthly Salary</text>
+    <text x="260" y="703" class="subtitle">salary</text>
+    <text x="700" y="703" class="label" fill="#16a34a">+ $3,200.00</text>
+    <rect x="770" y="683" width="24" height="24" class="btn" rx="6"/>
+    <rect x="800" y="683" width="24" height="24" class="btn-danger" rx="6"/>
+
+    <rect x="50" y="735" width="870" height="56" class="row" rx="10"/>
+    <text x="70" y="768" class="label" font-weight="bold">Electric Bill</text>
+    <text x="260" y="768" class="subtitle">utilities</text>
+    <text x="700" y="768" class="label">- $64.10</text>
+    <rect x="770" y="748" width="24" height="24" class="btn" rx="6"/>
+    <rect x="800" y="748" width="24" height="24" class="btn-danger" rx="6"/>
+  </g>
+
+  <text x="50" y="825" class="subtitle" font-style="italic">(more transaction rows continue below...)</text>
+
+  <!-- ============ ADD/EDIT TRANSACTION MODAL (popup) ============ -->
+  <text x="960" y="440" class="section-title">Add / Edit Transaction Modal</text>
+  <rect x="950" y="455" width="420" height="400" fill="#f1f5f9" rx="12"/>
+  <rect x="960" y="465" width="400" height="380" class="overlay" rx="8"/>
+  <rect x="1000" y="495" width="320" height="340" class="modal" rx="14"/>
+  <text x="1020" y="525" class="label" font-weight="bold" font-size="16">Add New Transaction</text>
+  <text x="1290" y="525" class="label">✕</text>
+  <line x1="1000" y1="537" x2="1320" y2="537" stroke="#e2e8f0"/>
+
+  <text x="1020" y="560" class="subtitle">Name</text>
+  <rect x="1020" y="567" width="280" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+
+  <text x="1020" y="615" class="subtitle">Category</text>
+  <rect x="1020" y="622" width="280" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="1030" y="643" class="label" font-size="12">Food ▾</text>
+
+  <text x="1020" y="670" class="subtitle">Amount</text>
+  <rect x="1020" y="677" width="280" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+
+  <text x="1020" y="725" class="subtitle">Description</text>
+  <rect x="1020" y="732" width="280" height="60" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+
+  <rect x="1020" y="805" width="90" height="32" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+  <text x="1040" y="826" class="label" font-size="12">Cancel</text>
+  <rect x="1120" y="805" width="180" height="32" class="btn" rx="8"/>
+  <text x="1145" y="826" class="label" font-size="12">Create Transaction</text>
+
+  <!-- ============ CONTACT PAGE ============ -->
+  <text x="30" y="880" class="section-title">3. Contact Us Page ( /contact )</text>
+  <rect x="20" y="895" width="1350" height="380" class="panel" rx="12"/>
+
+  <text x="700" y="935" class="title" text-anchor="middle">Contact Us</text>
+  <text x="700" y="957" class="subtitle" text-anchor="middle">Have questions or feedback? Send us a message.</text>
+
+  <!-- Sidebar -->
+  <rect x="60" y="985" width="330" height="250" fill="#2563eb" rx="16"/>
+  <text x="85" y="1020" fill="#ffffff" font-size="16" font-weight="bold">Get in Touch</text>
+  <text x="85" y="1042" fill="#bfdbfe" font-size="11">We are here to help you learn</text>
+  <text x="85" y="1056" fill="#bfdbfe" font-size="11">React, React Router, and APIs.</text>
+  <text x="85" y="1100" fill="#ffffff" font-size="12">✉ support@yumewealth.com</text>
+  <text x="85" y="1125" fill="#ffffff" font-size="12">☎ +1 (800) 555-0199</text>
+  <text x="85" y="1150" fill="#ffffff" font-size="12">📍 San Francisco, CA</text>
+  <line x1="85" y1="1180" x2="365" y2="1180" stroke="#60a5fa"/>
+  <text x="85" y="1205" fill="#bfdbfe" font-size="10">Student Learning Exercise</text>
+
+  <!-- Form -->
+  <rect x="430" y="985" width="880" height="250" class="card" rx="16"/>
+  <text x="455" y="1015" class="subtitle">Your Name</text>
+  <rect x="455" y="1022" width="400" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="875" y="1015" class="subtitle">Email Address</text>
+  <rect x="875" y="1022" width="400" height="30" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <text x="455" y="1075" class="subtitle">Message</text>
+  <rect x="455" y="1082" width="820" height="80" fill="#ffffff" stroke="#cbd5e1" rx="6"/>
+  <rect x="455" y="1180" width="150" height="38" class="btn" rx="10"/>
+  <text x="475" y="1204" class="label">✈ Send Message</text>
+
+  <!-- Confirmation modal preview -->
+  <rect x="1000" y="1170" width="290" height="60" class="overlay" rx="10"/>
+  <rect x="1010" y="1178" width="270" height="44" class="modal" rx="10"/>
+  <text x="1030" y="1204" class="label" font-size="12">✓ Message sent! (confirmation dialog)</text>
+
+  <!-- ============ FOOTER NOTES ============ -->
+  <text x="30" y="1310" class="section-title">Notes</text>
+  <text x="30" y="1340" class="subtitle">• This is a rough wireframe for direction only — spacing, colors, and exact copy are yours to decide.</text>
+  <text x="30" y="1360" class="subtitle">• Dashed panels = full page. Solid cards = components (account card, transaction row, modal).</text>
+  <text x="30" y="1380" class="subtitle">• Follow app/EXERCISE.md for the actual build steps and doc links — this image is just "what it could look like."</text>
+</svg>

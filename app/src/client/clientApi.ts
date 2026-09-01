@@ -1,14 +1,12 @@
 /**
  * Generic API client for the Yumewealth backend.
  *
- * `VITE_API_BASE_URL` must be set in `.env.local`, e.g.:
- * VITE_API_BASE_URL=http://localhost:3001
- *
- * Obtain a Clerk token before making authenticated requests: const token =
- * await getToken({ template: 'yumewealth' });
+ * `VITE_API_BASE_URL` must be set in `.env.local` or defaults to
+ * `http://localhost:3001`
  */
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string) ?? '';
+const BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL as string) ?? 'http://localhost:3001';
 
 export class ApiError extends Error {
   constructor(
@@ -39,7 +37,6 @@ type QueryParamValue = string | number | boolean;
 
 export type RequestOptions<TBody = unknown> = {
   method?: HttpMethod;
-  token?: string;
   body?: TBody;
   params?: Record<string, QueryParamValue | null | undefined>;
   headers?: Record<string, string>;
@@ -49,18 +46,11 @@ async function request<TResponse, TBody = unknown>(
   path: string,
   options: RequestOptions<TBody> = {},
 ): Promise<TResponse> {
-  const {
-    method = 'GET',
-    token,
-    body,
-    params,
-    headers: customHeaders,
-  } = options;
+  const { method = 'GET', body, params, headers: customHeaders } = options;
 
   const qs = buildQueryString(params);
   const headers = new Headers(customHeaders);
   headers.set('Content-Type', 'application/json');
-  if (token) headers.set('Authorization', `Bearer ${token}`);
 
   const res = await fetch(`${BASE_URL}${path}${qs}`, {
     body: body !== undefined ? JSON.stringify(body) : undefined,
