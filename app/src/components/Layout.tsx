@@ -1,55 +1,39 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 
+// TODO: Student Exercise — Style the Navigation Bar with Tailwind CSS
+// Follow "Step 0: Style the Nav Bar" in app/EXERCISE.md to learn Tailwind CSS
+// utility classes by building this header from plain unstyled HTML.
+//
+// The structure below is intentionally unstyled. Your job is to add
+// className="..." attributes using Tailwind utilities until it looks like a
+// real navigation bar: a sticky white header, a logo on the left, nav links
+// on the right, and a highlighted state for the active link.
+
 export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 font-sans">
-      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white shadow-xs">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="group flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white shadow-sm transition-colors group-hover:bg-blue-700">
-              Y
-            </div>
-            <span className="text-xl font-bold tracking-tight text-gray-900 transition-colors group-hover:text-blue-600">
-              Yumewealth
-            </span>
+    <div>
+      <header>
+        <div>
+          <Link to="/">
+            <div>Y</div>
+            <span>Yumewealth</span>
           </Link>
 
-          <nav className="flex items-center gap-1 sm:gap-2">
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                `rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                }`
-              }
-            >
+          <nav>
+            <NavLink to="/" end>
               Home
             </NavLink>
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                `rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-blue-50 text-blue-700'
-                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                }`
-              }
-            >
-              Contact Us
-            </NavLink>
+            <NavLink to="/contact">Contact Us</NavLink>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main>
         <Outlet />
       </main>
 
-      <footer className="border-t border-gray-200 bg-white py-6 text-center text-sm text-gray-500">
-        <div className="mx-auto max-w-6xl px-4">
+      <footer>
+        <div>
           © {new Date().getFullYear()} Yumewealth. Learning platform exercise.
         </div>
       </footer>

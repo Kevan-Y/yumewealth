@@ -1,6 +1,4 @@
-import * as Dialog from '@radix-ui/react-dialog';
 import type { Account } from '@yumewealth/sdk/types';
-import { X } from 'lucide-react';
 
 interface AccountModalProps {
   open: boolean;
@@ -9,42 +7,19 @@ interface AccountModalProps {
   onSubmit: (data: { name: string; type: string }) => Promise<void>;
 }
 
-export function AccountModal({
-  open,
-  onOpenChange,
-  initialData: _initialData,
-  onSubmit: _onSubmit,
-}: AccountModalProps) {
-  // TODO: Student Exercise — Implement Radix UI Account Popup Modal
-  // 1. Manage state for name and type
-  // 2. Pre-fill inputs if initialData is provided
-  // 3. On form submission, call onSubmit({ name, type }) and close modal
+// TODO: Student Exercise — Build the Account Popup Modal with Radix UI
+// Follow "Step 2" in app/EXERCISE.md for the full outcome and doc links.
+// At a high level you need to:
+//   1. Import * as Dialog from '@radix-ui/react-dialog' and build the
+//      Dialog.Root / Dialog.Portal / Dialog.Overlay / Dialog.Content /
+//      Dialog.Title / Dialog.Close structure yourself.
+//   2. Manage state for `name` and `type` form fields.
+//   3. Pre-fill the fields when `initialData` is provided (editing);
+//      reset them to blank when it's null (adding).
+//   4. On form submit, call onSubmit({ name, type }) and close the modal
+//      via onOpenChange(false).
+//   5. Style everything with Tailwind CSS classes.
 
-  return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 animate-in bg-black/50 backdrop-blur-xs transition-opacity fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-gray-100 bg-white p-6 shadow-2xl focus:outline-hidden">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-4">
-            <Dialog.Title className="text-xl font-bold text-gray-900">
-              Account Modal Placeholder
-            </Dialog.Title>
-            <Dialog.Close asChild>
-              <button
-                type="button"
-                className="rounded-lg p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
-                aria-label="Close"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </Dialog.Close>
-          </div>
-          <Dialog.Description className="mt-2 text-sm text-gray-500">
-            Student TODO: Implement Radix UI Dialog form for creating/editing
-            accounts.
-          </Dialog.Description>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
-  );
+export function AccountModal(_props: AccountModalProps) {
+  return null;
 }

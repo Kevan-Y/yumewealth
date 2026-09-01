@@ -7,6 +7,12 @@ In this exercise, you will build **Yumewealth** — a financial account and
 transaction management tool that communicates with a Node.js REST API
 backend, **and then make it your own** with a custom look and feel.
 
+> 🖼️ **Visual reference**: [`UI-WIREFRAME.svg`](./UI-WIREFRAME.svg) is a rough
+> sketch of how the Home Page, Account Detail page, popup modals, and
+> Contact Us page could look. It's a directional guide only — spacing,
+> colors, copy, and layout details are yours to decide. Open it in your
+> browser or editor before starting Step 1.
+
 > 📖 **This guide will NOT give you copy-paste solution code.** You'll learn
 > best by reading official documentation and writing the code yourself. Each
 > step links to the docs you need and describes _what_ to build, not the
@@ -22,10 +28,11 @@ backend, **and then make it your own** with a custom look and feel.
 3. [Prerequisites & Running the Apps](#prerequisites--running-the-apps)
 4. [API Endpoints Reference](#api-endpoints-reference)
 5. [Starter Code Overview](#starter-code-overview)
-6. [Step-by-Step Instructions](#step-by-step-instructions)
-7. [Bonus Step: Make It Your Own (Personalize the UI)](#bonus-step-make-it-your-own-personalize-the-ui)
-8. [Code Quality Verification](#code-quality-verification)
-9. [Completion Checklist](#completion-checklist)
+6. [UI Wireframe Reference](#ui-wireframe-reference)
+7. [Step-by-Step Instructions](#step-by-step-instructions)
+8. [Bonus Step: Make It Your Own (Personalize the UI)](#bonus-step-make-it-your-own-personalize-the-ui)
+9. [Code Quality Verification](#code-quality-verification)
+10. [Completion Checklist](#completion-checklist)
 
 ---
 
@@ -168,16 +175,37 @@ to build:
 app/src/
 ├── client/clientApi.ts         # Pre-configured REST client (get, post, put, delete)
 ├── components/
-│   ├── Layout.tsx              # Top navigation bar & main layout frame
+│   ├── Layout.tsx              # Unstyled nav bar JSX — style it with Tailwind (Step 0)
 │   ├── AccountModal.tsx        # Placeholder Radix UI Dialog for Adding/Editing Accounts
 │   └── TransactionModal.tsx    # Placeholder Radix UI Dialog for Adding/Editing Transactions
 ├── pages/
 │   ├── HomePage.tsx            # Placeholder Home Page (Accounts List)
-│   ├── AccountDetailPage.tsx   # Placeholder Account Detail Page (Transactions List)
-│   └── ContactPage.tsx         # Placeholder Contact Us Page
+│   └── ContactPage.tsx         # Unstyled contact form JSX — style it with Tailwind (Step 6)
 ├── main.tsx                    # React entry point with RouterProvider
 └── router.tsx                  # React Router configuration (createBrowserRouter)
 ```
+
+> Notice `AccountDetailPage.tsx` is missing! You'll create that file
+> yourself in Step 5.
+
+---
+
+## UI Wireframe Reference
+
+Before diving into the steps, open [`UI-WIREFRAME.svg`](./UI-WIREFRAME.svg)
+in your browser or editor. It's a rough sketch showing:
+
+- The **Home Page** nav bar, header, and account cards grid.
+- The **Add/Edit Account** popup modal.
+- The **Account Detail Page** header and transactions list.
+- The **Add/Edit Transaction** popup modal.
+- The **Contact Us Page** layout with its sidebar, form, and confirmation
+  modal.
+
+Treat it as a directional reference for what elements exist and roughly
+where they go — not a pixel-perfect spec. Your spacing, colors, fonts, and
+exact wording are up to you (especially once you get to the
+[Bonus Step](#bonus-step-make-it-your-own-personalize-the-ui)).
 
 ---
 
@@ -186,6 +214,49 @@ app/src/
 Work through these in order. Each step names the docs to read and the
 outcome you need — figure out the code yourself.
 
+### Step 0: Style the Nav Bar with Tailwind CSS (`src/components/Layout.tsx`)
+
+This is your first taste of **Tailwind CSS** — a utility-first CSS framework
+where you style elements by adding pre-made class names directly in your
+JSX, instead of writing separate `.css` files.
+
+📖 Read first:
+[Tailwind CSS — Styling with Utility Classes](https://tailwindcss.com/docs/styling-with-utility-classes)
+(read this fully — it explains the core idea behind every class you'll add
+below). Then skim [Flexbox & Grid](https://tailwindcss.com/docs/flex) since
+the nav bar is a horizontal flex layout.
+
+Open `src/components/Layout.tsx`. The JSX is already there but completely
+unstyled — every element renders as plain, stacked black text. Your job is
+to add `className="..."` props until it looks like a real app header. Work
+outside-in:
+
+1. **The outer `<div>`**: make it a full-height flex column
+   (`flex min-h-screen flex-col`) so the footer sticks to the bottom.
+2. **The `<header>`**: give it a white background, a bottom border, and make
+   it `sticky top-0` so it stays visible while scrolling. Look up
+   [`bg-*`](https://tailwindcss.com/docs/background-color),
+   [`border-*`](https://tailwindcss.com/docs/border-width), and
+   [`position`](https://tailwindcss.com/docs/position) utilities.
+3. **The inner content wrapper**: use `flex items-center justify-between`
+   to push the logo to the left and the nav links to the right, and
+   `mx-auto max-w-6xl` to center and cap the width on large screens.
+4. **The logo**: style the small square `<div>` with `Y` in it as a colored
+   badge (rounded corners, background color, centered text) using
+   [`rounded-*`](https://tailwindcss.com/docs/border-radius) and
+   [flexbox centering](https://tailwindcss.com/docs/justify-content).
+5. **The nav links**: give each `<NavLink>` padding and rounded corners so
+   they look like buttons. Then make the **active** link visually different
+   (e.g. a light blue background and blue text) using `NavLink`'s render-prop
+   pattern — read
+   [React Router — NavLink `isActive`](https://reactrouter.com/api/components/NavLink#classname).
+6. **The footer**: add a top border, padding, and centered gray text.
+
+There is no single "correct" set of classes — as long as it visually reads
+as a clean top nav bar with a highlighted active link, you've done it right.
+Use your browser's DevTools to experiment with classes live before writing
+them in the file.
+
 ### Step 1: Configure Code-Based Routing (`src/router.tsx`)
 
 📖 Read first:
@@ -193,14 +264,16 @@ outcome you need — figure out the code yourself.
 [`createBrowserRouter`](https://reactrouter.com/api/data-routers/createBrowserRouter)
 API reference.
 
-1. Declare three routes nested under a shared `<Layout />` element:
+1. Declare two routes nested under a shared `<Layout />` element:
    - `/` (index route) → `HomePage`
-   - `/accounts/:id` → `AccountDetailPage`
    - `/contact` → `ContactPage`
 2. `Layout.tsx` renders an `<Outlet />` where the matched child route
    appears — read about [`Outlet`](https://reactrouter.com/api/components/Outlet)
    to understand why.
 3. Test navigating between the links in the top header (`/` and `/contact`).
+
+> You'll add the `/accounts/:id` route yourself in Step 5, once you've
+> created the `AccountDetailPage` file from scratch.
 
 ### Step 2: Build the Account Popup Modal (`src/components/AccountModal.tsx`)
 
@@ -253,31 +326,67 @@ Same pattern as Step 2, but for transactions.
 3. On submit, call `onSubmit({ name, category, amount, description })` and
    close the modal.
 
-### Step 5: Build the Account Detail Page (`src/pages/AccountDetailPage.tsx`)
+### Step 5: Create the Account Detail Page from Scratch (`src/pages/AccountDetailPage.tsx`)
 
-📖 Read first: [`useParams`](https://reactrouter.com/api/hooks/useParams).
+Unlike the previous steps, **this file doesn't exist yet** — you're creating
+a brand new page component and wiring it into the router yourself. This
+mirrors what happens in a real project when a new page is needed.
 
-1. Read the account ID from the URL with `useParams`.
-2. Fetch the account (`GET /accounts/:id`) and its transactions
+📖 Read first: [`useParams`](https://reactrouter.com/api/hooks/useParams) and
+re-read [Declaring Routes](https://reactrouter.com/start/framework/routing)
+from Step 1.
+
+1. Create a new file `src/pages/AccountDetailPage.tsx` and export a
+   `AccountDetailPage` component function (look at `HomePage.tsx` for the
+   general shape of a page component if you need a reminder).
+2. Read the account ID from the URL with `useParams`.
+3. Fetch the account (`GET /accounts/:id`) and its transactions
    (`GET /accounts/:id/transactions`) with two separate `useQuery` calls.
    Use the `enabled` option so the queries only run once the ID is known —
    see the [Dependent Queries guide](https://tanstack.com/query/latest/docs/framework/react/guides/dependent-queries).
-3. Account Header:
+4. Account Header:
    - Display the account `name` and `type`.
    - Show a total calculated from `transactions.reduce(...)`.
    - Add a **"Back to Accounts"** link back to `/`.
    - Add an **"Add Transaction"** button that opens the transaction modal.
-4. Render the transactions list with **"Edit"** and **"Delete"** buttons per
+5. Render the transactions list with **"Edit"** and **"Delete"** buttons per
    row, following the same pattern as accounts on the Home Page.
-5. Render `<TransactionModal>` with a submit handler that calls `POST
+6. Render `<TransactionModal>` with a submit handler that calls `POST
 /transactions` or `PUT /transactions/:id`, then invalidates the transactions
    query.
+7. **Wire it into the router**: open `src/router.tsx`, import your new
+   `AccountDetailPage`, and add a child route with `path: 'accounts/:id'` and
+   `element: <AccountDetailPage />` (see the TODO comment left there for
+   you).
+8. Go back to `src/pages/HomePage.tsx` and confirm clicking an account card
+   navigates to `/accounts/:id` and renders your new page.
 
-### Step 6: Build the Contact Us Page (`src/pages/ContactPage.tsx`)
+### Step 6: Build & Style the Contact Us Page (`src/pages/ContactPage.tsx`)
 
-1. Build a form with fields for `Name`, `Email`, and `Message`.
-2. On submit, prevent the default form behavior and open a confirmation
-   modal (reuse what you learned about Radix UI `Dialog` in Step 2).
+This step combines **behavior** (finishing the form logic) with more
+**Tailwind CSS practice** (the JSX is already there, unstyled).
+
+📖 Read first: skim [Tailwind — Spacing](https://tailwindcss.com/docs/padding)
+and [Tailwind — Responsive Design](https://tailwindcss.com/docs/responsive-design)
+(the finished layout uses a 3-column grid on desktop that collapses to one
+column on mobile).
+
+1. **Style the page** using Tailwind utility classes, working top to bottom:
+   - Center the page title and give it larger, bold typography.
+   - Turn the two-column area into a responsive grid (`grid grid-cols-1
+md:grid-cols-3`) so the info sidebar and form sit side by side on desktop.
+   - Style the blue "Get in Touch" sidebar: background color, rounded
+     corners, padding, and spacing between the icon rows (`flex items-center
+gap-*`).
+   - Style the form: labeled inputs with rounded borders, consistent
+     spacing between fields (`space-y-*`), a focus ring on inputs
+     ([`focus:ring-*`](https://tailwindcss.com/docs/hover-focus-and-other-states)),
+     and a colored, rounded submit button.
+2. **Finish the behavior**:
+   - Manage state for `modalOpen` (boolean).
+   - On form submit, set `modalOpen(true)` instead of using `alert(...)`.
+   - Render a Radix UI `Dialog` modal confirming the message was sent
+     (reuse what you learned about `Dialog` in Step 2).
 
 ---
 
@@ -330,19 +439,24 @@ pnpm --filter @yumewealth/app build
 
 ## Completion Checklist
 
-- [ ] Routes declared in code (`/`, `/accounts/:id`, `/contact`) in
-      `src/router.tsx`.
-- [ ] Top navigation header in `Layout.tsx` switches pages cleanly.
+- [ ] Nav bar in `Layout.tsx` is styled with Tailwind CSS (sticky header,
+      logo badge, highlighted active link, styled footer).
+- [ ] Routes declared in code (`/`, `/contact`) in `src/router.tsx`.
+- [ ] Top navigation header switches pages cleanly.
 - [ ] Home page lists all accounts fetched from backend API.
 - [ ] "Add Account" button opens Radix UI `Dialog` modal and saves new
       account via `POST /accounts`.
 - [ ] "Edit Account" button opens pre-filled Radix UI `Dialog` modal and
       updates via `PUT /accounts/:id`.
+- [ ] `src/pages/AccountDetailPage.tsx` created from scratch and wired into
+      `src/router.tsx` at `/accounts/:id`.
 - [ ] Account Detail page displays account header and transactions list.
 - [ ] "Add Transaction" button opens Radix UI `Dialog` modal and saves via
       `POST /transactions`.
 - [ ] "Edit Transaction" button opens pre-filled Radix UI `Dialog` modal and
       updates via `PUT /transactions/:id`.
+- [ ] Contact Us page is styled with Tailwind CSS (responsive grid, styled
+      sidebar, styled form).
 - [ ] Contact Us page submits form and triggers a Radix UI `Dialog`
       confirmation modal.
 - [ ] Personalized at least three UI aspects in the Bonus Step.
